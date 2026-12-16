@@ -13,6 +13,7 @@ import { useI18n } from "@/core/i18n/hooks";
 import { env } from "@/env";
 import { cn } from "@/lib/utils";
 
+import { AgentTelemetryPill } from "./agent-telemetry-pill";
 import { NAV_ITEMS } from "./nav-registry";
 import { useWorkspaceSidebarExpanded } from "./workspace-sidebar-frame";
 import { WorkspaceSidebarTrigger } from "./workspace-sidebar-trigger";
@@ -53,15 +54,18 @@ export function WorkspaceHeader({ className }: { className?: string }) {
           </div>
         ) : (
           <div className="flex items-center justify-between gap-2">
-            {env.NEXT_PUBLIC_STATIC_WEBSITE_ONLY === "true" ? (
-              <Link href="/" className="text-primary ml-2 font-serif">
-                AegisFlow
-              </Link>
-            ) : (
-              <div className="text-primary ml-2 cursor-default font-serif">
-                AegisFlow
-              </div>
-            )}
+            <div className="flex items-center gap-2">
+              {env.NEXT_PUBLIC_STATIC_WEBSITE_ONLY === "true" ? (
+                <Link href="/" className="text-primary ml-2 font-serif">
+                  AegisFlow
+                </Link>
+              ) : (
+                <div className="text-primary ml-2 cursor-default font-serif">
+                  AegisFlow
+                </div>
+              )}
+              <AgentTelemetryPill className="hidden sm:inline-flex" />
+            </div>
             <WorkspaceSidebarTrigger />
           </div>
         )}

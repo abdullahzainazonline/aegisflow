@@ -7,6 +7,7 @@ import { useI18n } from "@/core/i18n/hooks";
 import { cn } from "@/lib/utils";
 
 import { AuroraText } from "../ui/aurora-text";
+import { DomainSkillStarterCards } from "./domain-skill-starter-cards";
 
 let waved = false;
 
@@ -63,9 +64,12 @@ export function Welcome({
           </WelcomeDescription>
         </div>
       ) : (
-        <div className="text-muted-foreground max-w-full text-sm">
-          <WelcomeDescription>{t.welcome.description}</WelcomeDescription>
-        </div>
+        <>
+          <div className="text-muted-foreground max-w-full text-sm">
+            <WelcomeDescription>{t.welcome.description}</WelcomeDescription>
+          </div>
+          <DomainSkillStarterCards />
+        </>
       )}
     </div>
   );

@@ -21,7 +21,7 @@ TRACE_ID_RE = re.compile(r"\b(?:trace_id|request_id|req_id)=([A-Za-z0-9\-_]+)")
 def normalize_signature(message: str) -> str:
     """Collapse variable numbers, UUIDs, and trace IDs into a clusterable error signature."""
     cleaned = TRACE_ID_RE.sub("trace_id=<ID>", message)
-    cleaned = re.sub(r"\b\d+\b", "<N>", cleaned)
+    cleaned = re.sub(r"\d+", "<N>", cleaned)
     return cleaned.strip()
 
 

@@ -1,6 +1,24 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* AegisFlow slate-emerald design tokens */
+:root {
+  --aegis-slate-950: #090d16;
+  --aegis-slate-900: #0f172a;
+  --aegis-slate-800: #1e293b;
+  --aegis-slate-300: #cbd5e1;
+  --aegis-emerald-400: #34d399;
+  --aegis-emerald-500: #10b981;
+  --aegis-emerald-600: #059669;
+  --aegis-emerald-glow: rgba(16, 185, 129, 0.16);
+}
+
+.aegis-telemetry-pill {
+  background: light-dark(rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.14));
+  border-color: light-dark(rgba(5, 150, 105, 0.28), rgba(52, 211, 153, 0.3));
+  color: light-dark(#047857, #6ee7b7);
+}
+
 /* File-format identity colors; keep semantic tokens for the surrounding UI. */
 .file-type-icon {
   background: var(--muted);

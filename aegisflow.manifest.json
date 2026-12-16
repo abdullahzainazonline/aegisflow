@@ -1,0 +1,27 @@
+{
+  "name": "AegisFlow",
+  "version": "1.0.0-alpha",
+  "status": "active-development",
+  "author": "Abdullah Zain",
+  "foundation": {
+    "upstream": "ByteDance DeerFlow 2.0",
+    "orchestrator": "LangGraph",
+    "license": "MIT"
+  },
+  "architecture_pillars": [
+    "9-layer LangGraph Lead Agent middleware pipeline",
+    "Tiered multi-model routing (planner-fast, coder-reasoner, vision-analyst)",
+    "Thread-isolated sandbox execution & MCP workspace intelligence",
+    "Per-node & per-subagent telemetry observability",
+    "Deterministic golden-task evaluation harness"
+  ],
+  "modules": {
+    "harness": "backend/packages/harness/deerflow",
+    "gateway": "backend/app",
+    "frontend": "frontend/src",
+    "skills": "skills/public",
+    "mcp_servers": "backend/mcp_servers",
+    "evals": "evals",
+    "scripts": "scripts"
+  }
+}

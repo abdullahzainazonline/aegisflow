@@ -34,3 +34,59 @@ flowchart LR
 ```
 
 For full subsystem details, see [docs/AEGISFLOW_ARCHITECTURE.md](docs/AEGISFLOW_ARCHITECTURE.md).
+
+---
+
+## Quickstart (Local Development)
+
+```bash
+# 1. Copy example environment and configuration files
+cp .env.example .env
+cp config.example.yaml config.yaml
+cp extensions_config.example.json extensions_config.json
+
+# 2. Verify environment & configuration schema
+python scripts/doctor_env.py
+
+# 3. Install dependencies and launch the stack (serves on http://localhost:2026)
+make install
+make dev
+```
+
+Run AegisFlow unit tests:
+
+```bash
+make test-aegis
+```
+
+## Docker Deployment
+
+```bash
+# Build and start production services with resource limits & healthchecks
+make up
+
+# Follow production logs
+make prod-logs
+
+# Stop and remove containers
+make down
+```
+
+---
+
+## Architecture & Open-Source Attribution
+
+AegisFlow is built upon the open-source MIT-licensed foundation of:
+
+- **[ByteDance DeerFlow 2.0](https://github.com/bytedance/deer-flow)** — Core multi-agent runtime harness, 9-layer middleware pipeline, sandbox isolation, and Next.js workspace foundation.
+- **[LangGraph](https://github.com/langchain-ai/langgraph)** & **[LangChain](https://github.com/langchain-ai/langchain)** — Stateful graph orchestration and model/tool abstractions.
+
+### Original AegisFlow Subsystems
+
+- Tiered model routing templates (`planner-fast`, `coder-reasoner`, `vision-analyst`) & tuned `loop_detection` / `summarization` budgets
+- `deerflow.telemetry.TelemetryCollector` & Gateway `/api/telemetry/summary` observability endpoint
+- `scripts/doctor_env.py` cross-platform environment & config schema validator
+- Slate-emerald UI theme tokens & `AgentTelemetryPill` workspace header component
+- Custom domain skills, workspace MCP server, complexity-aware model router, and deterministic evaluation harness (built across the 4-day roadmap)
+
+Licensed under the [MIT License](LICENSE).

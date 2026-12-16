@@ -155,6 +155,58 @@ max_recursion_limit: 1000
 #                                      # (optional; omit → hits billed at miss price)
 
 models:
+  # AegisFlow Tiered Model Routing Templates
+  - name: planner-fast
+    display_name: AegisFlow Planner Fast
+    aliases: [fast, planner]
+    use: langchain_openai:ChatOpenAI
+    model: gpt-4o-mini
+    api_key: $OPENAI_API_KEY
+    max_tokens: 4096
+    context_window: 128000
+    temperature: 0.2
+    supports_thinking: false
+    supports_vision: false
+    pricing:
+      currency: USD
+      input_per_million: 0.15
+      output_per_million: 0.60
+      input_cache_hit_per_million: 0.075
+
+  - name: coder-reasoner
+    display_name: AegisFlow Coder Reasoner
+    aliases: [coder, reasoner]
+    use: langchain_openai:ChatOpenAI
+    model: gpt-4o
+    api_key: $OPENAI_API_KEY
+    max_tokens: 8192
+    context_window: 128000
+    temperature: 0.1
+    supports_thinking: true
+    supports_vision: false
+    pricing:
+      currency: USD
+      input_per_million: 2.50
+      output_per_million: 10.00
+      input_cache_hit_per_million: 1.25
+
+  - name: vision-analyst
+    display_name: AegisFlow Vision Analyst
+    aliases: [vision, analyst]
+    use: langchain_openai:ChatOpenAI
+    model: gpt-4o
+    api_key: $OPENAI_API_KEY
+    max_tokens: 4096
+    context_window: 128000
+    temperature: 0.3
+    supports_thinking: false
+    supports_vision: true
+    pricing:
+      currency: USD
+      input_per_million: 2.50
+      output_per_million: 10.00
+      input_cache_hit_per_million: 1.25
+
   # Example: Volcengine (Doubao) model
   # - name: doubao-seed-1.8
   #   display_name: Doubao-Seed-1.8
@@ -1624,12 +1676,12 @@ input_polish:
 loop_detection:
   enabled: true
   warn_threshold: 3
-  hard_limit: 5
-  window_size: 20
+  hard_limit: 4
+  window_size: 16
   # Compatibility name: bounds retained (thread_id, run_id) histories, not whole threads.
-  max_tracked_threads: 100
-  tool_freq_warn: 30
-  tool_freq_hard_limit: 50
+  max_tracked_threads: 150
+  tool_freq_warn: 25
+  tool_freq_hard_limit: 45
   # Per-tool overrides for the two frequency metrics. Values can be higher or
   # lower than the global thresholds for tools with different normal workloads.
   # tool_freq_overrides:
@@ -2550,9 +2602,9 @@ summarization:
   # Summarization runs when ANY threshold is met (OR logic)
   # You can specify a single trigger or a list of triggers
   trigger:
-    # Trigger when token count reaches 32000
+    # Trigger when token count reaches 28000 (tuned for AegisFlow multi-turn runs)
     - type: tokens
-      value: 32000
+      value: 28000
     # Uncomment to also trigger when message count reaches 50
     # - type: messages
     #   value: 50
@@ -2582,7 +2634,7 @@ summarization:
 
   # Maximum tokens to keep when preparing messages for summarization
   # Set to null to skip trimming (not recommended for very long conversations)
-  trim_tokens_to_summarize: 15564
+  trim_tokens_to_summarize: 14000
 
   # Custom summary prompt template (null = use DeerFlow's built-in prompt)
   # The prompt should guide the model to extract important context

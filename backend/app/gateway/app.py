@@ -1181,27 +1181,28 @@ def create_app() -> FastAPI:
     openapi_url = "/openapi.json" if config.enable_docs else None
 
     app = FastAPI(
-        title="DeerFlow API Gateway",
+        title="AegisFlow API Gateway",
         description="""
-## DeerFlow API Gateway
+## AegisFlow API Gateway
 
-API Gateway for DeerFlow - A LangGraph-based AI agent backend with sandbox execution capabilities.
+API Gateway for AegisFlow — A Multi-Agent SuperAgent platform built on LangGraph and ByteDance DeerFlow 2.0 with thread-isolated sandbox execution and telemetry.
 
 ### Features
 
-- **Models Management**: Query and retrieve available AI models
+- **Models Management**: Query and retrieve tiered AI models (`planner-fast`, `coder-reasoner`, `vision-analyst`)
 - **MCP Configuration**: Manage Model Context Protocol (MCP) server configurations
 - **Memory Management**: Access and manage global memory data for personalized conversations
-- **Skills Management**: Query and manage skills and their enabled status
+- **Skills Management**: Query and manage domain skills and their enabled status
+- **Telemetry**: Inspect aggregated node/subagent latency and token metrics
 - **Artifacts**: Access thread artifacts and generated files
 - **Health Monitoring**: System health check endpoints
 
 ### Architecture
 
 LangGraph-compatible requests are routed through nginx to this gateway.
-This gateway provides runtime endpoints for agent runs plus custom endpoints for models, MCP configuration, skills, and artifacts.
+This gateway provides runtime endpoints for agent runs plus custom endpoints for models, MCP configuration, skills, telemetry, and artifacts.
         """,
-        version="0.1.0",
+        version="1.0.0",
         lifespan=lifespan,
         docs_url=docs_url,
         redoc_url=redoc_url,
@@ -1569,6 +1570,13 @@ This gateway provides runtime endpoints for agent runs plus custom endpoints for
         )
         response.status_code = status_code
         return payload
+
+    @app.get("/api/telemetry/summary", tags=["telemetry"])
+    async def telemetry_summary() -> dict[str, object]:
+        """Return aggregated AegisFlow node/subagent latency and token usage metrics."""
+        from deerflow.telemetry import get_telemetry_collector
+
+        return get_telemetry_collector().get_summary()
 
     # Extension routes are deliberately last: FastAPI/Starlette dispatches in
     # registration order, so every host route (including conditional routes

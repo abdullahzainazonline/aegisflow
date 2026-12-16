@@ -55,8 +55,9 @@ const jetbrainsMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "DeerFlow",
-  description: "A LangChain-based framework for building super agents.",
+  title: "AegisFlow",
+  description:
+    "AegisFlow — Multi-Agent SuperAgent platform built on LangGraph with thread-isolated sandboxes and telemetry.",
 };
 
 export default function RootLayout({

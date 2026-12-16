@@ -25,7 +25,7 @@
       "type": "http",
       "url": "https://search.parallel.ai/mcp",
       "headers": {
-        "User-Agent": "deer-flow"
+        "User-Agent": "aegisflow"
       },
       "description": "Optional anonymous Parallel Search tools for web search and fetching requested URLs"
     },
@@ -91,5 +91,18 @@
       ]
     }
   },
-  "skills": {}
+  "skills": {
+    "repo-security-auditor": {
+      "enabled": true
+    },
+    "api-contract-validator": {
+      "enabled": true
+    },
+    "tech-spec-synthesizer": {
+      "enabled": true
+    },
+    "incident-root-cause-analyzer": {
+      "enabled": true
+    }
+  }
 }

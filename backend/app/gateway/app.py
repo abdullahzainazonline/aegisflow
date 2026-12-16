@@ -1571,6 +1571,13 @@ This gateway provides runtime endpoints for agent runs plus custom endpoints for
         response.status_code = status_code
         return payload
 
+    @app.get("/api/telemetry/summary", tags=["telemetry"])
+    async def telemetry_summary() -> dict[str, object]:
+        """Return aggregated AegisFlow node/subagent latency and token usage metrics."""
+        from deerflow.telemetry import get_telemetry_collector
+
+        return get_telemetry_collector().get_summary()
+
     # Extension routes are deliberately last: FastAPI/Starlette dispatches in
     # registration order, so every host route (including conditional routes
     # and /health) keeps precedence. Definite shadows are rejected with an

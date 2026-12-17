@@ -16,10 +16,69 @@ SERVER_INFO = {
 PROTOCOL_VERSION = "2024-11-05"
 
 ToolHandler = Callable[[dict[str, Any], Path], dict[str, Any]]
+SKIP_TREE_DIRS = {".git", "node_modules", ".venv", "__pycache__", ".next", "dist", "build"}
 
 
 class WorkspaceMCPError(Exception):
     """Raised when an MCP tool call fails validation or safety checks."""
+
+
+def resolve_safe_path(workspace_root: Path, relative_path: str = ".") -> Path:
+    """Resolve a relative path inside workspace_root and block directory traversal."""
+    root = workspace_root.resolve()
+    candidate = (root / relative_path).resolve()
+    if candidate != root and root not in candidate.parents:
+        raise WorkspaceMCPError(f"Path traversal blocked: `{relative_path}` escapes workspace root")
+    return candidate
+
+
+def tool_inspect_workspace_tree(arguments: dict[str, Any], workspace_root: Path) -> dict[str, Any]:
+    """Return bounded directory tree and file metadata for a safe workspace path."""
+    rel = str(arguments.get("path", "."))
+    max_depth = max(1, min(int(arguments.get("max_depth", 3)), 6))
+    max_entries = max(1, min(int(arguments.get("max_entries", 150)), 500))
+
+    target = resolve_safe_path(workspace_root, rel)
+    if not target.exists():
+        raise WorkspaceMCPError(f"Path does not exist: {rel}")
+
+    entries: list[dict[str, Any]] = []
+    if target.is_file():
+        stat = target.stat()
+        entries.append({"path": target.relative_to(workspace_root).as_posix(), "type": "file", "size_bytes": stat.st_size})
+        return {"root": rel, "entries": entries, "truncated": False}
+
+    truncated = False
+    for current_root, dirnames, filenames in os.walk(target):
+        current_path = Path(current_root)
+        depth = len(current_path.relative_to(target).parts)
+        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_TREE_DIRS and not d.startswith("."))
+        if depth >= max_depth:
+            dirnames[:] = []
+
+        for dname in dirnames:
+            if len(entries) >= max_entries:
+                truncated = True
+                break
+            dpath = (current_path / dname).relative_to(workspace_root).as_posix()
+            entries.append({"path": dpath, "type": "dir"})
+
+        for fname in sorted(filenames):
+            if len(entries) >= max_entries:
+                truncated = True
+                break
+            fpath = current_path / fname
+            entries.append(
+                {
+                    "path": fpath.relative_to(workspace_root).as_posix(),
+                    "type": "file",
+                    "size_bytes": fpath.stat().st_size,
+                }
+            )
+        if truncated:
+            break
+
+    return {"root": rel, "count": len(entries), "truncated": truncated, "entries": entries}
 
 
 class AegisWorkspaceMCPServer:
@@ -38,6 +97,19 @@ class AegisWorkspaceMCPServer:
             description="Return workspace root path and server readiness metadata.",
             input_schema={"type": "object", "properties": {}, "additionalProperties": False},
             handler=lambda _args, root: {"status": "ok", "workspace_root": str(root), "server": SERVER_INFO},
+        )
+        self.register_tool(
+            name="inspect_workspace_tree",
+            description="Inspect directory tree and file sizes within the workspace root (traversal-guarded).",
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "path": {"type": "string", "default": "."},
+                    "max_depth": {"type": "integer", "default": 3},
+                    "max_entries": {"type": "integer", "default": 150},
+                },
+            },
+            handler=tool_inspect_workspace_tree,
         )
 
     def register_tool(

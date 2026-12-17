@@ -114,6 +114,24 @@ def tool_search_code_symbols(arguments: dict[str, Any], workspace_root: Path) ->
     return {"query": query, "count": len(matches), "truncated": False, "symbols": matches}
 
 
+def tool_query_telemetry_history(_arguments: dict[str, Any], workspace_root: Path) -> dict[str, Any]:
+    """Return aggregated AegisFlow telemetry metrics from the active TelemetryCollector."""
+    metrics_path = workspace_root / "backend" / "packages" / "harness" / "deerflow" / "telemetry" / "metrics.py"
+    if not metrics_path.exists():
+        # Fallback to importing from repo root relative to this script
+        metrics_path = Path(__file__).resolve().parents[1] / "packages" / "harness" / "deerflow" / "telemetry" / "metrics.py"
+
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("aegis_telemetry_metrics", metrics_path)
+    if spec is None or spec.loader is None:
+        raise WorkspaceMCPError("Unable to load telemetry metrics module")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["aegis_telemetry_metrics"] = mod
+    spec.loader.exec_module(mod)
+    return mod.get_telemetry_collector().get_summary()
+
+
 class AegisWorkspaceMCPServer:
     """JSON-RPC 2.0 stdio MCP server exposing safe workspace intelligence tools."""
 
@@ -156,6 +174,12 @@ class AegisWorkspaceMCPServer:
                 },
             },
             handler=tool_search_code_symbols,
+        )
+        self.register_tool(
+            name="query_telemetry_history",
+            description="Return aggregated AegisFlow node/subagent latency and token usage telemetry.",
+            input_schema={"type": "object", "properties": {}, "additionalProperties": False},
+            handler=tool_query_telemetry_history,
         )
 
     def register_tool(

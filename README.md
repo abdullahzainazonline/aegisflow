@@ -52,6 +52,21 @@ See [docs/CUSTOM_SKILLS_GUIDE.md](docs/CUSTOM_SKILLS_GUIDE.md) for trigger promp
 
 ---
 
+## Workspace MCP Server & Adaptive Routing
+
+AegisFlow ships a traversal-guarded stdio MCP server (`backend/mcp_servers/aegis_workspace_mcp.py`) alongside `ComplexityRouter` (`deerflow.models.complexity_router`) and `compact_memory_entries` (`deerflow.memory.compactor`):
+
+| MCP Tool | Capability |
+| --- | --- |
+| `ping_workspace` | Workspace root & readiness metadata |
+| `inspect_workspace_tree` | Traversal-guarded directory tree & file size inspection |
+| `search_code_symbols` | Python AST class/function symbol lookup |
+| `query_telemetry_history` | Live node/subagent latency & token summary |
+
+See [docs/MCP_AND_ROUTING.md](docs/MCP_AND_ROUTING.md) for routing thresholds and sequence diagrams.
+
+---
+
 ## Quickstart (Local Development)
 
 ```bash

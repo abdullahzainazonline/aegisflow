@@ -2,7 +2,7 @@
   "name": "AegisFlow",
   "version": "1.0.0-alpha",
   "status": "active-development",
-  "milestone": "day-2-domain-skills",
+  "milestone": "day-3-mcp-and-routing",
   "author": "Abdullah Zain",
   "foundation": {
     "upstream": "ByteDance DeerFlow 2.0",

@@ -34,8 +34,9 @@ class RoutingDecision:
 class ComplexityRouter:
     """Scores prompt complexity and selects an AegisFlow model tier."""
 
-    def __init__(self, deep_threshold: float = 0.45) -> None:
+    def __init__(self, deep_threshold: float = 0.45, budget_warn_ratio: float = 0.85) -> None:
         self.deep_threshold = deep_threshold
+        self.budget_warn_ratio = budget_warn_ratio
 
     def score_prompt(self, prompt: str, has_images: bool = False) -> float:
         """Return a normalized complexity score in [0.0, 1.0]."""
@@ -61,26 +62,49 @@ class ComplexityRouter:
 
         return min(1.0, round(score, 3))
 
-    def route(self, prompt: str, has_images: bool = False) -> RoutingDecision:
-        """Classify a task and select `vision-analyst`, `coder-reasoner`, or `planner-fast`."""
+    def route(
+        self,
+        prompt: str,
+        has_images: bool = False,
+        tokens_used: int = 0,
+        token_budget_limit: int | None = None,
+    ) -> RoutingDecision:
+        """Classify a task and apply budget-aware fallback when token usage nears the ceiling."""
         lowered = prompt.lower()
         if has_images or any(kw in lowered for kw in VISION_KEYWORDS):
-            return RoutingDecision(
+            decision = RoutingDecision(
                 tier="vision-analyst",
                 score=self.score_prompt(prompt, has_images=True),
                 reason="Multimodal/visual task detected",
             )
+        else:
+            score = self.score_prompt(prompt, has_images=False)
+            if score >= self.deep_threshold:
+                decision = RoutingDecision(
+                    tier="coder-reasoner",
+                    score=score,
+                    reason=f"High complexity score ({score:.2f} >= {self.deep_threshold:.2f})",
+                )
+            else:
+                decision = RoutingDecision(
+                    tier="planner-fast",
+                    score=score,
+                    reason=f"Lightweight planning/query score ({score:.2f} < {self.deep_threshold:.2f})",
+                )
 
-        score = self.score_prompt(prompt, has_images=False)
-        if score >= self.deep_threshold:
+        if (
+            token_budget_limit
+            and token_budget_limit > 0
+            and (tokens_used / token_budget_limit) >= self.budget_warn_ratio
+            and decision.tier != "planner-fast"
+        ):
             return RoutingDecision(
-                tier="coder-reasoner",
-                score=score,
-                reason=f"High complexity score ({score:.2f} >= {self.deep_threshold:.2f})",
+                tier="planner-fast",
+                score=decision.score,
+                reason=(
+                    f"Budget fallback from `{decision.tier}` "
+                    f"({tokens_used}/{token_budget_limit} tokens >= {self.budget_warn_ratio:.0%})"
+                ),
+                downgraded=True,
             )
-
-        return RoutingDecision(
-            tier="planner-fast",
-            score=score,
-            reason=f"Lightweight planning/query score ({score:.2f} < {self.deep_threshold:.2f})",
-        )
+        return decision

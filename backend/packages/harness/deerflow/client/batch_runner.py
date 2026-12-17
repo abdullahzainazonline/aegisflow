@@ -7,6 +7,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
+__all__ = ["BatchResult", "BatchRunner", "BatchTask"]
+
 
 @dataclass(frozen=True)
 class BatchTask:

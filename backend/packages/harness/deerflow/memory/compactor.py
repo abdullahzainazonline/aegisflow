@@ -6,6 +6,8 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
+__all__ = ["CATEGORY_WEIGHTS", "CompactionStats", "compact_memory_entries", "normalize_fact", "weighted_confidence"]
+
 CATEGORY_WEIGHTS: dict[str, float] = {
     "security_policy": 1.25,
     "architecture": 1.15,

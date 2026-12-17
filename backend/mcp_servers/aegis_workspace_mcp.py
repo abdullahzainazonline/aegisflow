@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import ast
 import json
 import os
 import sys
@@ -81,6 +82,38 @@ def tool_inspect_workspace_tree(arguments: dict[str, Any], workspace_root: Path)
     return {"root": rel, "count": len(entries), "truncated": truncated, "entries": entries}
 
 
+def tool_search_code_symbols(arguments: dict[str, Any], workspace_root: Path) -> dict[str, Any]:
+    """Search Python files for class, function, and async function definitions using AST."""
+    query = str(arguments.get("query", "")).strip().lower()
+    rel = str(arguments.get("path", "."))
+    limit = max(1, min(int(arguments.get("limit", 50)), 200))
+
+    target = resolve_safe_path(workspace_root, rel)
+    if not target.exists():
+        raise WorkspaceMCPError(f"Path does not exist: {rel}")
+
+    matches: list[dict[str, Any]] = []
+    py_files = [target] if target.is_file() else sorted(target.rglob("*.py"))
+    for py_file in py_files:
+        if any(part in SKIP_TREE_DIRS for part in py_file.parts):
+            continue
+        try:
+            tree = ast.parse(py_file.read_text(encoding="utf-8", errors="ignore"))
+        except SyntaxError:
+            continue
+        rel_file = py_file.relative_to(workspace_root).as_posix()
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                if query and query not in node.name.lower():
+                    continue
+                kind = "class" if isinstance(node, ast.ClassDef) else "function"
+                matches.append({"symbol": node.name, "kind": kind, "file": rel_file, "line": node.lineno})
+                if len(matches) >= limit:
+                    return {"query": query, "count": len(matches), "truncated": True, "symbols": matches}
+
+    return {"query": query, "count": len(matches), "truncated": False, "symbols": matches}
+
+
 class AegisWorkspaceMCPServer:
     """JSON-RPC 2.0 stdio MCP server exposing safe workspace intelligence tools."""
 
@@ -110,6 +143,19 @@ class AegisWorkspaceMCPServer:
                 },
             },
             handler=tool_inspect_workspace_tree,
+        )
+        self.register_tool(
+            name="search_code_symbols",
+            description="Search Python AST for class and function definitions inside the workspace.",
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string", "default": ""},
+                    "path": {"type": "string", "default": "."},
+                    "limit": {"type": "integer", "default": 50},
+                },
+            },
+            handler=tool_search_code_symbols,
         )
 
     def register_tool(

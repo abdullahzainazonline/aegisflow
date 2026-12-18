@@ -73,3 +73,7 @@ config.yaml.bak
 .monocle/
 
 .build-progress.json
+
+# AegisFlow local caches
+.ruff_cache/
+.pytest_cache/

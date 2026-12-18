@@ -100,10 +100,27 @@ make install
 make dev
 ```
 
-Run AegisFlow unit tests:
+Run AegisFlow unit tests & release checks:
 
 ```bash
 make test-aegis
+python scripts/verify_release.py
+```
+
+## Repository Structure
+
+```text
+aegisflow/
+├── backend/
+│   ├── app/                          # FastAPI Gateway & /api/telemetry/summary
+│   ├── mcp_servers/                  # aegis_workspace_mcp.py (stdio MCP)
+│   └── packages/harness/deerflow/    # Lead Agent, telemetry, complexity_router, compactor, batch_runner
+├── frontend/src/                     # Next.js UI, AgentTelemetryPill, DomainSkillStarterCards
+├── skills/public/                    # repo-security-auditor, api-contract-validator, tech-spec-synthesizer, incident-root-cause-analyzer
+├── evals/                            # 20 golden tasks, deterministic graders, baseline_benchmark.md
+├── docs/                             # Architecture, custom skills, MCP & routing guides
+├── scripts/                          # doctor_env.py, verify_release.py
+└── tests/                            # Unit & integration test suites
 ```
 
 ## Docker Deployment

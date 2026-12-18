@@ -1,5 +1,9 @@
 # AegisFlow
 
+[![Backend CI](https://github.com/abdullahzainazonline/aegisflow/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/abdullahzainazonline/aegisflow/actions/workflows/backend-ci.yml)
+[![Frontend CI](https://github.com/abdullahzainazonline/aegisflow/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/abdullahzainazonline/aegisflow/actions/workflows/frontend-ci.yml)
+[![Agent Evals CI](https://github.com/abdullahzainazonline/aegisflow/actions/workflows/agent-evals-ci.yml/badge.svg)](https://github.com/abdullahzainazonline/aegisflow/actions/workflows/agent-evals-ci.yml)
+
 **AegisFlow** is a production-grade Multi-Agent SuperAgent platform built on **LangGraph** and **ByteDance DeerFlow 2.0**, engineered for autonomous software engineering, security auditing, API contract validation, incident root-cause analysis, and deterministic evaluation.
 
 Author: **Abdullah Zain** ([LinkedIn](https://www.linkedin.com/in/abdullahzain04))
@@ -64,6 +68,19 @@ AegisFlow ships a traversal-guarded stdio MCP server (`backend/mcp_servers/aegis
 | `query_telemetry_history` | Live node/subagent latency & token summary |
 
 See [docs/MCP_AND_ROUTING.md](docs/MCP_AND_ROUTING.md) for routing thresholds and sequence diagrams.
+
+---
+
+## Benchmark Results (`evals/results/baseline_benchmark.md`)
+
+| Domain | Tasks | Passed | Pass Rate | Avg Latency (ms) | Avg Tokens |
+| --- | --- | --- | --- | --- | --- |
+| `adr_synthesis` | 5 | 5 | 100.0% | 17.6 | 548 |
+| `incident_rca` | 5 | 5 | 100.0% | 17.6 | 548 |
+| `openapi_validation` | 5 | 5 | 100.0% | 19.0 | 548 |
+| `security_audit` | 5 | 5 | 100.0% | 19.0 | 548 |
+
+Run locally via `python evals/run_benchmarks.py --dry-run`.
 
 ---
 

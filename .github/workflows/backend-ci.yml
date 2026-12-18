@@ -1,0 +1,22 @@
+name: AegisFlow Backend CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install lightweight dependencies
+        run: pip install pyyaml ruff pytest
+      - name: Lint AegisFlow Python modules
+        run: ruff check backend/mcp_servers evals scripts tests/test_*.py tests/skills/test_*.py
+      - name: Run AegisFlow unit tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v

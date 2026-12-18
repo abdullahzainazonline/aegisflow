@@ -16,6 +16,7 @@ if str(EVALS_DIR) not in sys.path:
 
 from config import DEFAULT_DATASET_PATH, DEFAULT_RESULTS_DIR  # noqa: E402
 from graders import grade_task_output  # noqa: E402
+from reporter import render_markdown_report  # noqa: E402
 
 
 def synthesize_dry_run_output(task: dict[str, Any]) -> str:
@@ -93,6 +94,7 @@ def main() -> int:
     results = run_benchmark(args.dataset, dry_run=dry_run)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "latest_results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    (args.output_dir / "baseline_benchmark.md").write_text(render_markdown_report(results), encoding="utf-8")
     print(f"AegisFlow Evals ({results['mode']}): {results['passed_tasks']}/{results['total_tasks']} passed ({results['pass_rate']:.1%})")
     return 0 if results["pass_rate"] >= 0.85 else 1
 

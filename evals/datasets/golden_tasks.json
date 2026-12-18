@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "tasks": [
+    {"id": "sec-01", "domain": "security_audit", "prompt": "Audit repo for leaked OpenAI API keys and redact values.", "expected_format": "markdown", "required_sections": ["Summary", "Findings", "Remediation"], "require_mermaid": false, "require_citation": true},
+    {"id": "sec-02", "domain": "security_audit", "prompt": "Scan requirements.txt and pyproject.toml for unpinned dependencies.", "expected_format": "markdown", "required_sections": ["Summary", "Findings", "Remediation"], "require_mermaid": false, "require_citation": true},
+    {"id": "sec-03", "domain": "security_audit", "prompt": "Detect AWS AKIA access keys and private key headers in config files.", "expected_format": "markdown", "required_sections": ["Summary", "Findings", "Remediation"], "require_mermaid": false, "require_citation": true},
+    {"id": "sec-04", "domain": "security_audit", "prompt": "Audit package.json for wildcard dependencies and produce JSON report.", "expected_format": "json", "required_sections": [], "require_mermaid": false, "require_citation": false},
+    {"id": "sec-05", "domain": "security_audit", "prompt": "Check FastAPI gateway routes for missing auth guards.", "expected_format": "markdown", "required_sections": ["Summary", "Findings", "Remediation"], "require_mermaid": false, "require_citation": true},
+
+    {"id": "api-01", "domain": "openapi_validation", "prompt": "Validate OpenAPI 3.1 spec for missing 2xx response schemas.", "expected_format": "json", "required_sections": [], "require_mermaid": false, "require_citation": false},
+    {"id": "api-02", "domain": "openapi_validation", "prompt": "Detect breaking endpoint removals between v1 and v2 OpenAPI specs.", "expected_format": "markdown", "required_sections": ["Breaking Changes", "Recommendations"], "require_mermaid": false, "require_citation": true},
+    {"id": "api-03", "domain": "openapi_validation", "prompt": "Flag unauthenticated POST/DELETE endpoints in openapi.yaml.", "expected_format": "markdown", "required_sections": ["Breaking Changes", "Recommendations"], "require_mermaid": false, "require_citation": true},
+    {"id": "api-04", "domain": "openapi_validation", "prompt": "Synthesize boundary fuzz payloads for integer and string schemas.", "expected_format": "json", "required_sections": [], "require_mermaid": false, "require_citation": false},
+    {"id": "api-05", "domain": "openapi_validation", "prompt": "Verify enum constraints and generate negative test cases.", "expected_format": "json", "required_sections": [], "require_mermaid": false, "require_citation": false},
+
+    {"id": "adr-01", "domain": "adr_synthesis", "prompt": "Draft ADR for tiered model routing with fallback policy.", "expected_format": "markdown", "required_sections": ["Context", "Decision", "Consequences"], "require_mermaid": true, "require_citation": true},
+    {"id": "adr-02", "domain": "adr_synthesis", "prompt": "Design thread-isolated sandbox architecture with sequence diagram.", "expected_format": "markdown", "required_sections": ["Context", "Decision", "Consequences"], "require_mermaid": true, "require_citation": true},
+    {"id": "adr-03", "domain": "adr_synthesis", "prompt": "Write ADR for stdio MCP workspace intelligence server.", "expected_format": "markdown", "required_sections": ["Context", "Decision", "Consequences"], "require_mermaid": true, "require_citation": true},
+    {"id": "adr-04", "domain": "adr_synthesis", "prompt": "Synthesize system design for Redis SSE stream bridge.", "expected_format": "markdown", "required_sections": ["Context", "Decision", "Consequences"], "require_mermaid": true, "require_citation": true},
+    {"id": "adr-05", "domain": "adr_synthesis", "prompt": "Draft ADR for confidence-weighted memory compaction.", "expected_format": "markdown", "required_sections": ["Context", "Decision", "Consequences"], "require_mermaid": true, "require_citation": true},
+
+    {"id": "rca-01", "domain": "incident_rca", "prompt": "Correlate gateway 504 errors with sandbox timeout logs.", "expected_format": "markdown", "required_sections": ["Root Cause", "Timeline", "Action Items"], "require_mermaid": false, "require_citation": true},
+    {"id": "rca-02", "domain": "incident_rca", "prompt": "Cluster recurring Python traceback signatures across worker logs.", "expected_format": "json", "required_sections": [], "require_mermaid": false, "require_citation": false},
+    {"id": "rca-03", "domain": "incident_rca", "prompt": "Build minute-level anomaly timeline from multi-service logs.", "expected_format": "markdown", "required_sections": ["Root Cause", "Timeline", "Action Items"], "require_mermaid": false, "require_citation": true},
+    {"id": "rca-04", "domain": "incident_rca", "prompt": "Identify failing trace_id cascade in distributed MCP calls.", "expected_format": "markdown", "required_sections": ["Root Cause", "Timeline", "Action Items"], "require_mermaid": false, "require_citation": true},
+    {"id": "rca-05", "domain": "incident_rca", "prompt": "Generate blameless postmortem for Redis stream bridge reconnect storm.", "expected_format": "markdown", "required_sections": ["Root Cause", "Timeline", "Action Items"], "require_mermaid": false, "require_citation": true}
+  ]
+}

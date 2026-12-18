@@ -2,6 +2,7 @@
   "name": "AegisFlow",
   "version": "1.0.0",
   "status": "stable",
+  "release_tag": "v1.0.0",
   "milestone": "v1.0.0-stable",
   "author": "Abdullah Zain",
   "foundation": {

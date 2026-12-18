@@ -1,0 +1,188 @@
+{
+  "mode": "dry-run",
+  "total_tasks": 20,
+  "passed_tasks": 20,
+  "pass_rate": 1.0,
+  "records": [
+    {
+      "id": "sec-01",
+      "domain": "security_audit",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 12.0,
+      "tokens": 420,
+      "notes": []
+    },
+    {
+      "id": "sec-02",
+      "domain": "security_audit",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 15.5,
+      "tokens": 505,
+      "notes": []
+    },
+    {
+      "id": "sec-03",
+      "domain": "security_audit",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 19.0,
+      "tokens": 590,
+      "notes": []
+    },
+    {
+      "id": "sec-04",
+      "domain": "security_audit",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 22.5,
+      "tokens": 675,
+      "notes": []
+    },
+    {
+      "id": "sec-05",
+      "domain": "security_audit",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 26.0,
+      "tokens": 420,
+      "notes": []
+    },
+    {
+      "id": "api-01",
+      "domain": "openapi_validation",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 12.0,
+      "tokens": 505,
+      "notes": []
+    },
+    {
+      "id": "api-02",
+      "domain": "openapi_validation",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 15.5,
+      "tokens": 590,
+      "notes": []
+    },
+    {
+      "id": "api-03",
+      "domain": "openapi_validation",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 19.0,
+      "tokens": 675,
+      "notes": []
+    },
+    {
+      "id": "api-04",
+      "domain": "openapi_validation",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 22.5,
+      "tokens": 420,
+      "notes": []
+    },
+    {
+      "id": "api-05",
+      "domain": "openapi_validation",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 26.0,
+      "tokens": 505,
+      "notes": []
+    },
+    {
+      "id": "adr-01",
+      "domain": "adr_synthesis",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 12.0,
+      "tokens": 590,
+      "notes": []
+    },
+    {
+      "id": "adr-02",
+      "domain": "adr_synthesis",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 15.5,
+      "tokens": 675,
+      "notes": []
+    },
+    {
+      "id": "adr-03",
+      "domain": "adr_synthesis",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 19.0,
+      "tokens": 420,
+      "notes": []
+    },
+    {
+      "id": "adr-04",
+      "domain": "adr_synthesis",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 22.5,
+      "tokens": 505,
+      "notes": []
+    },
+    {
+      "id": "adr-05",
+      "domain": "adr_synthesis",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 26.0,
+      "tokens": 590,
+      "notes": []
+    },
+    {
+      "id": "rca-01",
+      "domain": "incident_rca",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 12.0,
+      "tokens": 675,
+      "notes": []
+    },
+    {
+      "id": "rca-02",
+      "domain": "incident_rca",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 15.5,
+      "tokens": 420,
+      "notes": []
+    },
+    {
+      "id": "rca-03",
+      "domain": "incident_rca",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 19.0,
+      "tokens": 505,
+      "notes": []
+    },
+    {
+      "id": "rca-04",
+      "domain": "incident_rca",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 22.5,
+      "tokens": 590,
+      "notes": []
+    },
+    {
+      "id": "rca-05",
+      "domain": "incident_rca",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 26.0,
+      "tokens": 675,
+      "notes": []
+    }
+  ]
+}

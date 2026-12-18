@@ -1,5 +1,9 @@
 # AegisFlow
 
+[![Backend CI](https://github.com/abdullahzainazonline/aegisflow/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/abdullahzainazonline/aegisflow/actions/workflows/backend-ci.yml)
+[![Frontend CI](https://github.com/abdullahzainazonline/aegisflow/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/abdullahzainazonline/aegisflow/actions/workflows/frontend-ci.yml)
+[![Agent Evals CI](https://github.com/abdullahzainazonline/aegisflow/actions/workflows/agent-evals-ci.yml/badge.svg)](https://github.com/abdullahzainazonline/aegisflow/actions/workflows/agent-evals-ci.yml)
+
 **AegisFlow** is a production-grade Multi-Agent SuperAgent platform built on **LangGraph** and **ByteDance DeerFlow 2.0**, engineered for autonomous software engineering, security auditing, API contract validation, incident root-cause analysis, and deterministic evaluation.
 
 Author: **Abdullah Zain** ([LinkedIn](https://www.linkedin.com/in/abdullahzain04))
@@ -67,6 +71,19 @@ See [docs/MCP_AND_ROUTING.md](docs/MCP_AND_ROUTING.md) for routing thresholds an
 
 ---
 
+## Benchmark Results (`evals/results/baseline_benchmark.md`)
+
+| Domain | Tasks | Passed | Pass Rate | Avg Latency (ms) | Avg Tokens |
+| --- | --- | --- | --- | --- | --- |
+| `adr_synthesis` | 5 | 5 | 100.0% | 17.6 | 548 |
+| `incident_rca` | 5 | 5 | 100.0% | 17.6 | 548 |
+| `openapi_validation` | 5 | 5 | 100.0% | 19.0 | 548 |
+| `security_audit` | 5 | 5 | 100.0% | 19.0 | 548 |
+
+Run locally via `python evals/run_benchmarks.py --dry-run`.
+
+---
+
 ## Quickstart (Local Development)
 
 ```bash
@@ -83,10 +100,27 @@ make install
 make dev
 ```
 
-Run AegisFlow unit tests:
+Run AegisFlow unit tests & release checks:
 
 ```bash
 make test-aegis
+python scripts/verify_release.py
+```
+
+## Repository Structure
+
+```text
+aegisflow/
+├── backend/
+│   ├── app/                          # FastAPI Gateway & /api/telemetry/summary
+│   ├── mcp_servers/                  # aegis_workspace_mcp.py (stdio MCP)
+│   └── packages/harness/deerflow/    # Lead Agent, telemetry, complexity_router, compactor, batch_runner
+├── frontend/src/                     # Next.js UI, AgentTelemetryPill, DomainSkillStarterCards
+├── skills/public/                    # repo-security-auditor, api-contract-validator, tech-spec-synthesizer, incident-root-cause-analyzer
+├── evals/                            # 20 golden tasks, deterministic graders, baseline_benchmark.md
+├── docs/                             # Architecture, custom skills, MCP & routing guides
+├── scripts/                          # doctor_env.py, verify_release.py
+└── tests/                            # Unit & integration test suites
 ```
 
 ## Docker Deployment

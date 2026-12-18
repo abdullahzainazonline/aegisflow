@@ -1,0 +1,22 @@
+name: AegisFlow Agent Evals & Skills Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  skills-and-evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML
+        run: pip install pyyaml
+      - name: Validate skill registry packages
+        run: python -m unittest tests/test_skill_registry.py -v
+      - name: Run deterministic evals dry-run gate
+        run: python evals/run_benchmarks.py --dry-run

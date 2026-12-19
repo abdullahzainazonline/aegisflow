@@ -1,9 +1,9 @@
 {
   "name": "AegisFlow",
-  "version": "1.0.0",
-  "status": "stable",
+  "version": "1.1.0-alpha",
+  "status": "active-development",
   "release_tag": "v1.0.0",
-  "milestone": "v1.0.0-stable",
+  "milestone": "day-5-v1.1-enterprise",
   "author": "Abdullah Zain",
   "foundation": {
     "upstream": "ByteDance DeerFlow 2.0",

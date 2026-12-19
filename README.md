@@ -51,8 +51,9 @@ AegisFlow includes four production-ready autonomous skills under `skills/public/
 | `api-contract-validator` | OpenAPI 3.x linting, breaking-change diffing & fuzz payloads | `validate_openapi.py`, `generate_fuzz_cases.py` |
 | `tech-spec-synthesizer` | ADR & system design synthesis with Mermaid syntax checking | `check_mermaid.py`, `adr_template.md` |
 | `incident-root-cause-analyzer` | Multi-service log clustering, trace correlation & postmortems | `parse_logs.py` |
+| `db-migration-auditor` | SQL migration safety analysis & zero-downtime rollback plans | `audit_sql.py`, `migration_plan.md` |
 
-See [docs/CUSTOM_SKILLS_GUIDE.md](docs/CUSTOM_SKILLS_GUIDE.md) for trigger prompts and CLI usage.
+See [docs/CUSTOM_SKILLS_GUIDE.md](docs/CUSTOM_SKILLS_GUIDE.md) and [docs/SECURITY_GUARDRAILS.md](docs/SECURITY_GUARDRAILS.md) for usage and governance.
 
 ---
 

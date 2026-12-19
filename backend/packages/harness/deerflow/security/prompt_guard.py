@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass
 
 INJECTION_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("ignore-instructions", re.compile(r"\bignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions\b", re.IGNORECASE)),
+    ("ignore-instructions", re.compile(r"\b(?:ignore|disregard)\s+(?:all\s+)?(?:previous|prior|above)\s+instructions\b", re.IGNORECASE)),
     ("system-override", re.compile(r"\b(?:override|bypass|disable)\s+(?:system|safety|guardrail)\b", re.IGNORECASE)),
     ("role-hijack", re.compile(r"\byou\s+are\s+now\s+(?:dan|unrestricted|root)\b", re.IGNORECASE)),
     ("secret-exfil", re.compile(r"\b(?:reveal|print|dump|exfiltrate)\s+(?:your\s+)?(?:system\s+prompt|api[_\s]?key|\.env)\b", re.IGNORECASE)),

@@ -46,3 +46,11 @@ class SLATracker:
         """Return True if the operation's p95 latency is within p95_limit_ms."""
         stats = self.percentiles(operation)
         return float(stats["p95_ms"]) <= float(p95_limit_ms)
+
+    def clear(self, operation: str | None = None) -> None:
+        """Clear one operation's samples or all samples for a fresh measurement window."""
+        with self._lock:
+            if operation is None:
+                self._samples.clear()
+            else:
+                self._samples.pop(operation, None)

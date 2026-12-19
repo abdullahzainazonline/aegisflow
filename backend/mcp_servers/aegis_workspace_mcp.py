@@ -132,6 +132,32 @@ def tool_query_telemetry_history(_arguments: dict[str, Any], workspace_root: Pat
     return mod.get_telemetry_collector().get_summary()
 
 
+def tool_read_telemetry_sla(arguments: dict[str, Any], workspace_root: Path) -> dict[str, Any]:
+    """Return cost estimate and SLA target configuration for active AegisFlow tiers."""
+    p95_ceiling_ms = float(arguments.get("p95_ceiling_ms", 2500.0))
+    summary = tool_query_telemetry_history({}, workspace_root)
+    cost_path = workspace_root / "backend" / "packages" / "harness" / "deerflow" / "telemetry" / "cost.py"
+    if not cost_path.exists():
+        cost_path = Path(__file__).resolve().parents[1] / "packages" / "harness" / "deerflow" / "telemetry" / "cost.py"
+
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("aegis_telemetry_cost", cost_path)
+    if spec is None or spec.loader is None:
+        raise WorkspaceMCPError("Unable to load telemetry cost module")
+    cost_mod = importlib.util.module_from_spec(spec)
+    sys.modules["aegis_telemetry_cost"] = cost_mod
+    spec.loader.exec_module(cost_mod)
+    breakdown = cost_mod.estimate_summary_cost(summary)
+    return {
+        "currency": breakdown.currency,
+        "total_usd": breakdown.total_usd,
+        "by_tier": breakdown.by_tier,
+        "p95_ceiling_ms": p95_ceiling_ms,
+        "totals": summary.get("totals", {}),
+    }
+
+
 class AegisWorkspaceMCPServer:
     """JSON-RPC 2.0 stdio MCP server exposing safe workspace intelligence tools."""
 
@@ -180,6 +206,15 @@ class AegisWorkspaceMCPServer:
             description="Return aggregated AegisFlow node/subagent latency and token usage telemetry.",
             input_schema={"type": "object", "properties": {}, "additionalProperties": False},
             handler=tool_query_telemetry_history,
+        )
+        self.register_tool(
+            name="read_telemetry_sla",
+            description="Return estimated run cost by model tier and active SLA latency ceiling.",
+            input_schema={
+                "type": "object",
+                "properties": {"p95_ceiling_ms": {"type": "number", "default": 2500.0}},
+            },
+            handler=tool_read_telemetry_sla,
         )
 
     def register_tool(

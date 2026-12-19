@@ -2,6 +2,15 @@
 
 All notable changes to **AegisFlow** are documented in this file.
 
+## [1.1.0-alpha] - 2026-12-19
+
+### Day 5 — Enterprise Guardrails, Cost/SLA Telemetry & SQL Auditor
+- Added `db-migration-auditor` skill under `skills/public/` with `audit_sql.py` and `migration_plan.md`.
+- Added per-tier USD cost estimation (`telemetry/cost.py`) and rolling percentile SLA tracking (`telemetry/sla.py`).
+- Added deterministic prompt-injection guardrail scanner (`security/prompt_guard.py`).
+- Added latency/policy routing overrides (`models/routing_policy.py`) and `read_telemetry_sla` MCP tool.
+- Added `ModelCostSummaryCard` and `GuardrailStatusBanner` workspace widgets and `evals/datasets/v1_1_tasks.json`.
+
 ## [1.0.0] - 2026-12-18
 
 ### Day 1 — Foundation, Telemetry & Branding

@@ -41,6 +41,8 @@ def estimate_summary_cost(
     tokens_by_tier = telemetry_summary.get("tokens_by_tier", {})
     by_tier: dict[str, float] = {}
     for tier, bucket in tokens_by_tier.items():
+        if not isinstance(bucket, dict):
+            continue
         by_tier[tier] = estimate_tier_cost(
             tier,
             int(bucket.get("input_tokens", 0)),
